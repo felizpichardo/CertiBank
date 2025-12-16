@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>CertiBank | Generador de Certificaciones</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark shadow-sm">
+    <div class="container">
+        <span class="navbar-brand fw-bold">
+            <i class="fa-solid fa-building-columns me-2"></i>CertiBank
+        </span>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card form-card shadow-lg">
+                <div class="card-body p-4">
+
+                    <h4 class="text-center mb-4 title">
+                        Generador de Certificaciones Bancarias
+                    </h4>
+
+                    
+                    <form id="certForm">
+
+                        <!-- CÉDULA -->
+                        <label class="form-label">Cédula del Cliente</label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text icon-box">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input type="text" id="cedula" class="form-control" placeholder="000-0000000-0" required>
+                        </div>
+
+                        <!-- USUARIO -->
+                        <label class="form-label">Usuario que Emite</label>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text icon-box">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="usuario" class="form-control" placeholder="Nombre del colaborador" required>
+                        </div>
+
+                        <!-- OBSERVACIONES -->
+                        <label class="form-label">Observaciones</label>
+                        <select class="form-select mb-3" id="observacionesSelect" required>
+                            <option value="">Seleccione una opción...</option>
+                            <option value="Certificación emitida a los fines de lugar.">A los fines de lugar</option>
+                            <option value="Certificación emitida a los fines correspondientes.">A los fines correspondientes</option>
+                            <option value="Certificación emitida para fines legales.">Fines legales</option>
+                            <option value="Certificación emitida para trámite de visa.">Trámite de visa</option>
+                            <option value="Certificación emitida con validez de 30 días.">Validez de 30 días</option>
+                            <option value="fecha_personalizada">Corte a fecha específica</option>
+                            <option value="Otra">Otra</option>
+                        </select>
+
+                        <!-- FECHA -->
+                        <div id="fechaContainer" class="mb-3 d-none">
+                            <label class="form-label">Fecha de corte</label>
+                            <input type="date" id="fechaCorte" class="form-control">
+                        </div>
+
+                        <!-- OBSERVACIÓN PERSONAL -->
+                        <div id="observacionesPersonalizada" class="mb-3 d-none">
+                            <textarea id="observacionesText" class="form-control" rows="3"
+                                placeholder="Escriba la observación personalizada"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-bank w-100 mt-3">
+                            <i class="fa-solid fa-file-pdf me-2"></i>
+                            Generar Certificación
+                        </button>
+
+                    </form>
+
+                    
+                    <div id="result" class="mt-4"></div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- 🔽 ASEGURA QUE EL JS CARGUE DESPUÉS DEL HTML -->
+<script src="script.js"></script>
+</body>
+</html>

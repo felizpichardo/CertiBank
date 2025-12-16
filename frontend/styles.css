@@ -1,0 +1,61 @@
+body {
+    background-color: #f4f6f8;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background-color: #8B0000;
+}
+
+.title {
+    color: #8B0000;
+    font-weight: 700;
+}
+
+.form-card {
+    border-radius: 18px;
+    border: none;
+}
+
+.icon-box {
+    background-color: #8B0000;
+    color: white;
+    border: none;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #8B0000;
+    box-shadow: 0 0 5px rgba(139, 0, 0, 0.4);
+}
+
+.btn-bank {
+    background-color: #8B0000;
+    color: white;
+    border-radius: 12px;
+    padding: 12px;
+    font-weight: 600;
+}
+
+.btn-bank:hover {
+    background-color: #600000;
+}
+
+.login-bg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.login-container {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 380px;
+}
