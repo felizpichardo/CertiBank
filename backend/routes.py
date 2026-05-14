@@ -11,7 +11,7 @@ router = APIRouter()
 @router.post("/generar_certificacion", status_code=status.HTTP_201_CREATED)
 def generar_certificacion(req: CertRequest):
 
-    # 1️⃣ Validar cliente
+    
     data = get_cliente_data(req.cedula)
     if not data:
         raise HTTPException(
@@ -19,7 +19,7 @@ def generar_certificacion(req: CertRequest):
             detail="Cliente no encontrado"
         )
 
-    # 2️⃣ Crear PDF
+    
     filename = f"cert_{uuid4().hex}.pdf"
     pdf_dir = os.path.join("frontend", "assets", "pdfs")
     os.makedirs(pdf_dir, exist_ok=True)
@@ -33,7 +33,7 @@ def generar_certificacion(req: CertRequest):
             detail=f"Error al generar PDF: {str(e)}"
         )
 
-    # 3️⃣ Registrar emisión
+    
     log_certificacion(
         cedula=req.cedula,
         usuario=req.usuario,
